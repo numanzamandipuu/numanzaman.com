@@ -1,11 +1,25 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import "@fontsource/roboto/latin-300.css";
+import "@fontsource/roboto/latin-400.css";
+import "@fontsource/roboto/latin-400-italic.css";
+import "@fontsource/roboto/latin-500.css";
+import "@fontsource/roboto/latin-700.css";
+import "@fontsource/questrial/latin-400.css";
+import "@fontsource/noto-sans/latin-400.css";
+import "@fontsource/noto-sans/latin-500.css";
+import "../styles/bootstrap.min.css";
+import "../styles/main.css";
+import robotoUrl from "@fontsource/roboto/files/roboto-latin-400-normal.woff2?url";
+import questrialUrl from "@fontsource/questrial/files/questrial-latin-400-normal.woff2?url";
 const siteName = "Numan Zaman Dipu";
 const {
   title = siteName,
   description = "Mechanical engineer, researcher, and CAD specialist focused on production-ready system design, computational analysis, and manufacturable engineering solutions.",
   image = "/assets/img/hero-img.jpg",
+  libs = [], // page-specific vendor libraries: "glightbox", "swiper"
 } = Astro.props;
 const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
 // URLs never end in "/" (except the homepage). Keep in step with vercel.json.
@@ -33,7 +47,6 @@ const imageUrl = new URL(image, Astro.site).href;
 
   <!-- Favicons -->
   <link rel="icon" type="image/png" href="/assets/img/favicon.png">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
 
 <script type="application/ld+json" is:inline>
@@ -105,19 +118,13 @@ const imageUrl = new URL(image, Astro.site).href;
 }
 </script>
 
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com" rel="preconnect">
-  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Noto+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Questrial:wght@400&display=swap" rel="stylesheet">
+  <!-- Fonts used above the fold -->
+  <link rel="preload" as="font" type="font/woff2" href={robotoUrl} crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href={questrialUrl} crossorigin>
 
-  <!-- Vendor CSS Files -->
-  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-
-  <!-- Main CSS File -->
-  <link href="/assets/css/main.css" rel="stylesheet">
+  <!-- Vendor CSS, only on pages that need it -->
+  {libs.includes("glightbox") && <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">}
+  {libs.includes("swiper") && <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">}
 </head>
 
 <body>
@@ -129,20 +136,17 @@ const imageUrl = new URL(image, Astro.site).href;
   <Footer />
 
   <!-- Scroll Top -->
-  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center">
-    <i class="bi bi-arrow-up-short"></i>
+  <a href="#" id="scroll-top" aria-label="Back to top" class="scroll-top d-flex align-items-center justify-content-center">
+    <Icon name="arrow-up-short" />
   </a>
 
-  <!-- Vendor JS Files -->
-  <script is:inline src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-  <script is:inline src="/assets/vendor/waypoints/noframework.waypoints.js"></script>
-  <script is:inline src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
-  <script is:inline src="/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
-  <script is:inline src="/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
-  <script is:inline src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
+  <!-- Vendor JS, only on pages that need it -->
+  {libs.includes("glightbox") && <script is:inline defer src="/assets/vendor/glightbox/js/glightbox.min.js"></script>}
+  {libs.includes("swiper") && <script is:inline defer src="/assets/vendor/swiper/swiper-bundle.min.js"></script>}
 
-  <!-- Main JS File -->
-  <script is:inline src="/assets/js/main.js"></script>
+  <script>
+    import "../scripts/main.js";
+  </script>
 
 </body>
 </html>

@@ -29,8 +29,8 @@
 
   function mobileNavToogle() {
     document.querySelector('body').classList.toggle('mobile-nav-active');
-    mobileNavToggleBtn.classList.toggle('bi-list');
-    mobileNavToggleBtn.classList.toggle('bi-x');
+    const open = document.body.classList.contains('mobile-nav-active');
+    mobileNavToggleBtn.setAttribute('aria-expanded', String(open));
   }
   if (mobileNavToggleBtn) {
     mobileNavToggleBtn.addEventListener('click', mobileNavToogle);
@@ -82,61 +82,42 @@
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
-   * Animation on scroll function and init
-   */
-
-  /**
    * Animate the skills items on reveal
    */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
-  skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
-      }
+  const skillsObserver = new IntersectionObserver((entries) => {
+    entries.forEach(({ isIntersecting, target }) => {
+      if (!isIntersecting) return;
+      target.querySelectorAll('.progress .progress-bar').forEach(el => {
+        el.style.width = el.getAttribute('aria-valuenow') + '%';
+      });
+      skillsObserver.unobserve(target);
     });
-  });
+  }, { rootMargin: '0px 0px -20% 0px' });
+  document.querySelectorAll('.skills-animation').forEach(item => skillsObserver.observe(item));
 
   /**
-   * Initiate glightbox
+   * Initiate glightbox (only loaded on pages with a gallery)
    */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
+  if (window.GLightbox) {
+    window.GLightbox({ selector: '.glightbox' });
+  }
 
   /**
-   * Init isotope layout and filters
+   * Portfolio filters
    */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
+  document.querySelectorAll('.filter-layout').forEach((layout) => {
+    const buttons = layout.querySelectorAll('.portfolio-filters button');
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        buttons.forEach((b) => {
+          b.classList.toggle('filter-active', b === button);
+          b.setAttribute('aria-pressed', String(b === button));
+        });
+        layout.querySelectorAll('.filter-item').forEach((item) => {
+          item.hidden = !item.classList.contains(button.dataset.filter);
+        });
       });
     });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-      }, false);
-    });
-
   });
 
   /**
@@ -162,8 +143,15 @@
    * Frequently Asked Questions Toggle
    */
   document.querySelectorAll('.faq-item h3, .faq-item .faq-toggle').forEach((faqItem) => {
-    faqItem.addEventListener('click', () => {
-      faqItem.parentNode.classList.toggle('faq-active');
+    const toggle = () => {
+      const open = faqItem.parentNode.classList.toggle('faq-active');
+      faqItem.parentNode.querySelector('h3').setAttribute('aria-expanded', String(open));
+    };
+    faqItem.addEventListener('click', toggle);
+    faqItem.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      toggle();
     });
   });
 

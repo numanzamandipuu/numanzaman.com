@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from "../../components/Icon.astro";
+import Img from "../../components/Img.astro";
 ---
 
 <BaseLayout title="Mercedes F1 W16 Controller" description="Highly detailed CAD model of a Formula 1 steering wheel developed as part of a larger F1 project, focusing on precision geometry, full component integration, and realistic control layout.">
@@ -11,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/portfolio">Portfolio</a></li>
             <li class="breadcrumb-item active current">Mercedes F1 W16 Controller</li>
           </ol>
@@ -35,11 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="row gy-4 g-lg-5">
           <div class="col-lg-6">
-            <img src="/assets/img/portfolio/46.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/47.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/48.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/49.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/50.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
+            <Img file="portfolio/46.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes F1 W16 Controller, view 1 of 5" loading="eager" fetchpriority="high" />
+            <Img file="portfolio/47.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes F1 W16 Controller, view 2 of 5" />
+            <Img file="portfolio/48.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes F1 W16 Controller, view 3 of 5" />
+            <Img file="portfolio/49.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes F1 W16 Controller, view 4 of 5" />
+            <Img file="portfolio/50.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes F1 W16 Controller, view 5 of 5" />
           </div>
 
           <div class="col-lg-6">

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from "../../components/Icon.astro";
+import Img from "../../components/Img.astro";
 ---
 
 <BaseLayout title="Gearbox Counter Design" description="Compact multi-stage spur gearbox designed for a client under strict dimensional and functional constraints. Achieved a validated 12:1 reduction within a highly limited envelope.">
@@ -11,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/portfolio">Portfolio</a></li>
             <li class="breadcrumb-item active current">Gearbox Counter Design</li>
           </ol>
@@ -35,11 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="row gy-4 g-lg-5">
           <div class="col-lg-6">
-            <img src="/assets/img/portfolio/21.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/22.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/23.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/24.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/25.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
+            <Img file="portfolio/21.webp" class="img-fluid mb-4 rounded-4" alt="Gearbox Counter Design, view 1 of 5" loading="eager" fetchpriority="high" />
+            <Img file="portfolio/22.webp" class="img-fluid mb-4 rounded-4" alt="Gearbox Counter Design, view 2 of 5" />
+            <Img file="portfolio/23.webp" class="img-fluid mb-4 rounded-4" alt="Gearbox Counter Design, view 3 of 5" />
+            <Img file="portfolio/24.webp" class="img-fluid mb-4 rounded-4" alt="Gearbox Counter Design, view 4 of 5" />
+            <Img file="portfolio/25.webp" class="img-fluid mb-4 rounded-4" alt="Gearbox Counter Design, view 5 of 5" />
           </div>
 
           <div class="col-lg-6">
@@ -73,12 +75,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="testimonial-item">
                   <p>
                     <h2>⭐⭐⭐⭐⭐</h2>
-                    <i class="bi bi-quote quote-icon-left"></i>
+                    <Icon name="quote" class="quote-icon-left" />
                     <span>Great working with Numan!</span>
-                    <i class="bi bi-quote quote-icon-right"></i>
+                    <Icon name="quote" class="quote-icon-right" />
                   </p>
                   <div>
-                    <!-- <img src="/assets/img/person/person-f-5.webp" class="testimonial-img" alt=""> -->
                     <h3>Shakoor Siddeeq</h3>
                     <h4>Client</h4>
                   </div>

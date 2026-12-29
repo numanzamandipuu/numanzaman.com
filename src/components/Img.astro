@@ -1,0 +1,14 @@
+---
+// Responsive, lazy WebP image. `file` is a path inside src/assets/img.
+import { Image } from "astro:assets";
+import { getImg } from "../lib/images";
+const {
+  file,
+  alt,
+  widths = [480, 768, 1080, 1440],
+  sizes = "(min-width: 1400px) 636px, (min-width: 992px) 50vw, 100vw",
+  loading = "lazy",
+  ...rest
+} = Astro.props;
+---
+<Image src={getImg(file)} alt={alt} widths={widths} sizes={sizes} loading={loading} {...rest} />

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
 ---
 
 <BaseLayout title="About" description="Numan Zaman Dipu is a mechanical design engineer and RUET graduate with CSWP and CSWPA certifications. See experience, education, skills and credentials.">
@@ -10,7 +12,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <!-- <li class="breadcrumb-item"><a href="#">Category</a></li> -->
             <li class="breadcrumb-item active current">About</li>
         </ol>
@@ -97,7 +99,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           
           <div class="col-lg-6 position-relative">
             <div class="about-image">
-              <img src="/assets/img/hero-img.jpg" alt="Profile Image" class="img-fluid rounded-4">
+              <Img file="hero-img.jpg" alt="Portrait of Numan Zaman Dipu" class="img-fluid rounded-4" />
             </div>
           </div>
 
@@ -283,7 +285,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <!-- CSWA -->
             <div class="col-6 col-lg-4">
             <div class="cert-box text-center">
-                <img src="/assets/img/certificates/cswa.png" alt="CSWA">
+                <Img file="certificates/cswa.png" alt="CSWA certification badge" widths={[150, 300, 450]} sizes="150px" />
                 <h3><a href="https://www.credly.com/badges/226a7b77-5c3b-4d40-918c-0e1f5f2cfc57/public_url" target="_blank" rel="noopener noreferrer">SOLIDWORKS Design Associate (CSWA)</a></h3>
             </div>
             </div>
@@ -291,7 +293,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <!-- CSWP -->
             <div class="col-6 col-lg-4">
             <div class="cert-box text-center">
-                <img src="/assets/img/certificates/cswp.png" alt="CSWP">
+                <Img file="certificates/cswp.png" alt="CSWP certification badge" widths={[150, 300, 450]} sizes="150px" />
                 <h3><a href="https://www.credly.com/badges/97fc821d-858a-4edf-896f-5a3306bf3888/public_url" target="_blank" rel="noopener noreferrer">SOLIDWORKS Design Professional (CSWP)</a></h3>
             </div>
             </div>
@@ -299,7 +301,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <!-- CSWP Sheet Metal -->
             <div class="col-6 col-lg-4">
             <div class="cert-box text-center">
-                <img src="/assets/img/certificates/cswp-sheetmetal.png" alt="CSWP Sheet Metal">
+                <Img file="certificates/cswp-sheetmetal.png" alt="CSWP Sheet Metal certification badge" widths={[150, 300, 450]} sizes="150px" />
                 <h3><a href="https://www.credly.com/badges/71036aa4-0ddd-4e9f-98a6-a0517f8387f5/public_url" target="_blank" rel="noopener noreferrer">SOLIDWORKS Sheet Metal Professional</a></h3>
             </div>
             </div>
@@ -307,7 +309,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <!-- CSWP Weldments -->
             <div class="col-6 col-lg-4">
             <div class="cert-box text-center">
-                <img src="/assets/img/certificates/cswp-weldments.png" alt="CSWP Weldments">
+                <Img file="certificates/cswp-weldments.png" alt="CSWP Weldments certification badge" widths={[150, 300, 450]} sizes="150px" />
                 <h3><a href="https://www.credly.com/badges/cd7b86bc-9bae-431d-8d6e-03b812900ef4/public_url" target="_blank" rel="noopener noreferrer">SOLIDWORKS Weldments Professional</a></h3>
             </div>
             </div>
@@ -315,7 +317,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <!-- CSWP Drawing -->
             <div class="col-6 col-lg-4">
             <div class="cert-box text-center">
-                <img src="/assets/img/certificates/cswp-drawing.png" alt="CSWP Drawing">
+                <Img file="certificates/cswp-drawing.png" alt="CSWP Drawing certification badge" widths={[150, 300, 450]} sizes="150px" />
                 <h3><a href="https://www.credly.com/badges/850017c1-6fcd-4ced-aecb-55dd695f326d/public_url" target="_blank" rel="noopener noreferrer">SOLIDWORKS Drawing Tools Professional</a></h3>
             </div>
             </div>
@@ -323,7 +325,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <!-- CSWP Surfacing -->
             <div class="col-6 col-lg-4">
             <div class="cert-box text-center">
-                <img src="/assets/img/certificates/cswp-surfacing.png" alt="CSWP Surfacing">
+                <Img file="certificates/cswp-surfacing.png" alt="CSWP Surfacing certification badge" widths={[150, 300, 450]} sizes="150px" />
                 <h3><a href="https://www.credly.com/badges/e4a2f860-fcc9-44bc-8b0e-03ff2a65150f/public_url" target="_blank" rel="noopener noreferrer">SOLIDWORKS Surfacing Professional</a></h3>
             </div>
             </div>

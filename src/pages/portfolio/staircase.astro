@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from "../../components/Icon.astro";
+import Img from "../../components/Img.astro";
 ---
 
 <BaseLayout title="Industrial Steel Staircase" description="Industrial steel staircase designed for factory use, developed as a fabrication-ready structural assembly following standard design guidelines and practical installation requirements.">
@@ -11,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/portfolio">Portfolio</a></li>
             <li class="breadcrumb-item active current">Industrial Steel Staircase</li>
           </ol>
@@ -35,11 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="row gy-4 g-lg-5">
           <div class="col-lg-6">
-            <img src="/assets/img/portfolio/61.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/62.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/63.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/64.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/65.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
+            <Img file="portfolio/61.webp" class="img-fluid mb-4 rounded-4" alt="Industrial Steel Staircase, view 1 of 5" loading="eager" fetchpriority="high" />
+            <Img file="portfolio/62.webp" class="img-fluid mb-4 rounded-4" alt="Industrial Steel Staircase, view 2 of 5" />
+            <Img file="portfolio/63.webp" class="img-fluid mb-4 rounded-4" alt="Industrial Steel Staircase, view 3 of 5" />
+            <Img file="portfolio/64.webp" class="img-fluid mb-4 rounded-4" alt="Industrial Steel Staircase, view 4 of 5" />
+            <Img file="portfolio/65.webp" class="img-fluid mb-4 rounded-4" alt="Industrial Steel Staircase, view 5 of 5" />
           </div>
 
           <div class="col-lg-6">

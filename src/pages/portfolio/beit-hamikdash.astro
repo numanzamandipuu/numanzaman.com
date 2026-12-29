@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from "../../components/Icon.astro";
+import Img from "../../components/Img.astro";
 ---
 
 <BaseLayout title="Beit Hamikdash Scale Model" description="Real-world scaled 3D CAD reconstruction of the Beit Hamikdash developed from image references, focusing on architectural accuracy and detailed structural representation for 3D printing.">
@@ -11,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/portfolio">Portfolio</a></li>
             <li class="breadcrumb-item active current">Beit Hamikdash Scale Model</li>
           </ol>
@@ -35,11 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="row gy-4 g-lg-5">
           <div class="col-lg-6">
-            <img src="/assets/img/portfolio/6.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/7.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/8.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/9.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/10.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
+            <Img file="portfolio/6.webp" class="img-fluid mb-4 rounded-4" alt="Beit Hamikdash Scale Model, view 1 of 5" loading="eager" fetchpriority="high" />
+            <Img file="portfolio/7.webp" class="img-fluid mb-4 rounded-4" alt="Beit Hamikdash Scale Model, view 2 of 5" />
+            <Img file="portfolio/8.webp" class="img-fluid mb-4 rounded-4" alt="Beit Hamikdash Scale Model, view 3 of 5" />
+            <Img file="portfolio/9.webp" class="img-fluid mb-4 rounded-4" alt="Beit Hamikdash Scale Model, view 4 of 5" />
+            <Img file="portfolio/10.webp" class="img-fluid mb-4 rounded-4" alt="Beit Hamikdash Scale Model, view 5 of 5" />
           </div>
 
           <div class="col-lg-6">
@@ -74,12 +76,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
                 <div class="testimonial-item">
                   <p>
                     <h2>⭐⭐⭐⭐⭐</h2>
-                    <i class="bi bi-quote quote-icon-left"></i>
+                    <Icon name="quote" class="quote-icon-left" />
                     <span>Really excellent work creating 3D models based on historical building models.</span>
-                    <i class="bi bi-quote quote-icon-right"></i>
+                    <Icon name="quote" class="quote-icon-right" />
                   </p>
                   <div>
-                    <!-- <img src="/assets/img/person/person-f-5.webp" class="testimonial-img" alt=""> -->
                     <h3>Paris Lovett</h3>
                     <h4>Client</h4>
                   </div>

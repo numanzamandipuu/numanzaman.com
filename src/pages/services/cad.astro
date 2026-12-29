@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Icon from "../../components/Icon.astro";
 ---
 
 <BaseLayout title="SolidWorks CAD Modeling" description="Parametric 3D modeling of parts and assemblies prepared for modification, simulation, and engineering workflows.">
@@ -12,7 +13,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/services">Services</a></li>
             <li class="breadcrumb-item active current">CAD Modeling</li>
           </ol>
@@ -49,25 +50,25 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
                 <div class="row gy-4">
                   <div class="col-md-6">
                      <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>SolidWorks part and assembly files</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>STEP / IGES export files</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>Clean, fully defined feature trees</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>Configurations (if required)</h4>
                     </div>
                   </div>
@@ -94,15 +95,15 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
             <div class="related-services mt-5">
               <h4>Related Services</h4>
               <div class="service-item">
-                <i class="bi bi-gear-wide-connected"></i>
+                <Icon name="gear-wide-connected" />
                 <h5><a href="/services/system">Mechanical System Design</a></h5>
               </div>
               <div class="service-item">
-                <i class="bi bi-file-earmark-text"></i>
+                <Icon name="file-earmark-text" />
                 <h5><a href="/services/drawings">Engineering Drawings & Fabrication Documentation</a></h5>
               </div>
               <div class="service-item">
-                <i class="bi bi-arrow-repeat"></i>
+                <Icon name="arrow-repeat" />
                 <h5><a href="/services/reverse">CAD Reconstruction & Reverse Engineering</a></h5>
               </div>
             </div>

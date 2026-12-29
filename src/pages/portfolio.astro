@@ -1,8 +1,11 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getImg } from "../lib/images";
+import Icon from "../components/Icon.astro";
+import Img from "../components/Img.astro";
 ---
 
-<BaseLayout title="Portfolio" description="Mechanical engineering projects by Numan Zaman Dipu: system-level assemblies, structural designs, 3D-printable models and manufacturing-ready CAD.">
+<BaseLayout libs={['glightbox']} title="Portfolio" description="Mechanical engineering projects by Numan Zaman Dipu: system-level assemblies, structural designs, 3D-printable models and manufacturing-ready CAD.">
 
     
   <main class="main">
@@ -12,7 +15,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <!-- <li class="breadcrumb-item"><a href="#">Category</a></li> -->
             <li class="breadcrumb-item active current">Portfolio</li>
           </ol>
@@ -38,26 +41,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
       <div class="container">
 
-        <div class="isotope-layout" data-default-filter=".filter-all" data-layout="masonry" data-sort="original-order">
+        <div class="filter-layout">
 
           <div class="portfolio-filters-container">
-            <ul class="portfolio-filters isotope-filters">
-              <li data-filter=".filter-all" class="filter-active">All</li>
-              <li data-filter=".filter-independent">Independent</li>
-              <li data-filter=".filter-client">Client</li>
+            <ul class="portfolio-filters">
+              <li><button type="button" data-filter="filter-all" class="filter-active" aria-pressed="true">All</button></li>
+              <li><button type="button" data-filter="filter-independent" aria-pressed="false">Independent</button></li>
+              <li><button type="button" data-filter="filter-client" aria-pressed="false">Client</button></li>
             </ul>
           </div>
 
-          <div class="row g-4 isotope-container">
+          <div class="row g-4">
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-independent">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-independent">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/44.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/44.jpg" class="img-fluid" alt="Mercedes-AMG Formula 1 Car" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/44.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/f1-car" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/44.jpg").src} aria-label="Enlarge image: Mercedes-AMG Formula 1 Car" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><Icon name="eye" /></a>
+                      <a href="/portfolio/f1-car" aria-label="View project: Mercedes-AMG Formula 1 Car" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -69,14 +72,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-client">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-client">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/38.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/38.jpg" class="img-fluid" alt="Beit Hamikdash Scale Model" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/38.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/beit-hamikdash" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/38.jpg").src} aria-label="Enlarge image: Beit Hamikdash Scale Model" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><Icon name="eye" /></a>
+                      <a href="/portfolio/beit-hamikdash" aria-label="View project: Beit Hamikdash Scale Model" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -88,14 +91,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-independent">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-independent">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/45.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/45.jpg" class="img-fluid" alt="Fixed-Wing UAV Structural Airframe" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/45.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-motion"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/uav" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/45.jpg").src} aria-label="Enlarge image: Fixed-Wing UAV Structural Airframe" class="glightbox preview-link" data-gallery="portfolio-gallery-motion"><Icon name="eye" /></a>
+                      <a href="/portfolio/uav" aria-label="View project: Fixed-Wing UAV Structural Airframe" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -107,14 +110,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-independent">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-independent">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/47.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/47.jpg" class="img-fluid" alt="Collapsible Metal Ramp" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/47.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-brand"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/ramp" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/47.jpg").src} aria-label="Enlarge image: Collapsible Metal Ramp" class="glightbox preview-link" data-gallery="portfolio-gallery-brand"><Icon name="eye" /></a>
+                      <a href="/portfolio/ramp" aria-label="View project: Collapsible Metal Ramp" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -126,14 +129,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-independent">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-independent">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/46.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/46.jpg" class="img-fluid" alt="Mercedes F1 W16 Controller" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/46.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/controller" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/46.jpg").src} aria-label="Enlarge image: Mercedes F1 W16 Controller" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><Icon name="eye" /></a>
+                      <a href="/portfolio/controller" aria-label="View project: Mercedes F1 W16 Controller" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -145,14 +148,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-client">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-client">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/37.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/37.jpg" class="img-fluid" alt="Formula 1 Inspired Incense Burner" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/37.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/incense-burner" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/37.jpg").src} aria-label="Enlarge image: Formula 1 Inspired Incense Burner" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><Icon name="eye" /></a>
+                      <a href="/portfolio/incense-burner" aria-label="View project: Formula 1 Inspired Incense Burner" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -164,14 +167,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-client">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-client">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/39.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/39.jpg" class="img-fluid" alt="3D Terrain & Contour Map" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/39.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/terrain" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/39.jpg").src} aria-label="Enlarge image: 3D Terrain & Contour Map" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><Icon name="eye" /></a>
+                      <a href="/portfolio/terrain" aria-label="View project: 3D Terrain & Contour Map" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -183,14 +186,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-independent">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-independent">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/49.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/49.jpg" class="img-fluid" alt="Industrial Steel Staircase" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/49.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/staircase" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/49.jpg").src} aria-label="Enlarge image: Industrial Steel Staircase" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><Icon name="eye" /></a>
+                      <a href="/portfolio/staircase" aria-label="View project: Industrial Steel Staircase" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -202,14 +205,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-client">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-client">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/43.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/43.jpg" class="img-fluid" alt="1979 Ford Pickup" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/43.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/ford-pickup" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/43.jpg").src} aria-label="Enlarge image: 1979 Ford Pickup" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><Icon name="eye" /></a>
+                      <a href="/portfolio/ford-pickup" aria-label="View project: 1979 Ford Pickup" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -221,14 +224,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-client">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-client">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/40.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/40.jpg" class="img-fluid" alt="Dock Hardware Assembly" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/40.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-brand"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/dock-hardware" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/40.jpg").src} aria-label="Enlarge image: Dock Hardware Assembly" class="glightbox preview-link" data-gallery="portfolio-gallery-brand"><Icon name="eye" /></a>
+                      <a href="/portfolio/dock-hardware" aria-label="View project: Dock Hardware Assembly" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -240,14 +243,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-independent">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-independent">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/48.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/48.jpg" class="img-fluid" alt="Canon EF 300mm f2.8L IS II USM" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/48.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/camera-lens" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/48.jpg").src} aria-label="Enlarge image: Canon EF 300mm f2.8L IS II USM" class="glightbox preview-link" data-gallery="portfolio-gallery-web"><Icon name="eye" /></a>
+                      <a href="/portfolio/camera-lens" aria-label="View project: Canon EF 300mm f2.8L IS II USM" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -259,14 +262,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-client">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-client">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/41.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/41.jpg" class="img-fluid" alt="Gearbox Counter Design" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/41.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-motion"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/gearbox" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/41.jpg").src} aria-label="Enlarge image: Gearbox Counter Design" class="glightbox preview-link" data-gallery="portfolio-gallery-motion"><Icon name="eye" /></a>
+                      <a href="/portfolio/gearbox" aria-label="View project: Gearbox Counter Design" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -278,14 +281,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-client">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-client">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/42.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/42.jpg" class="img-fluid" alt="3D Print Support Implementation" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/42.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/stl-support" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/42.jpg").src} aria-label="Enlarge image: 3D Print Support Implementation" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><Icon name="eye" /></a>
+                      <a href="/portfolio/stl-support" aria-label="View project: 3D Print Support Implementation" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>
@@ -297,14 +300,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
               </div>
             </div><!-- End Portfolio Item -->
 
-            <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-all filter-independent">
+            <div class="col-lg-6 col-md-6 portfolio-item filter-item filter-all filter-independent">
               <div class="portfolio-card">
                 <div class="portfolio-image">
-                  <img src="/assets/img/portfolio_title/50.jpg" class="img-fluid" alt="" loading="lazy">
+                  <Img file="portfolio_title/50.jpg" class="img-fluid" alt="Apple AirPods Pro" widths={[400, 640, 1000]} sizes="(min-width: 1400px) 636px, (min-width: 768px) 50vw, 100vw" />
                   <div class="portfolio-overlay">
                     <div class="portfolio-actions">
-                      <a href="/assets/img/portfolio_title/50.jpg" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><i class="bi bi-eye"></i></a>
-                      <a href="/portfolio/airpods" class="details-link"><i class="bi bi-arrow-right"></i></a>
+                      <a href={getImg("portfolio_title/50.jpg").src} aria-label="Enlarge image: Apple AirPods Pro" class="glightbox preview-link" data-gallery="portfolio-gallery-graphics"><Icon name="eye" /></a>
+                      <a href="/portfolio/airpods" aria-label="View project: Apple AirPods Pro" class="details-link"><Icon name="arrow-right" /></a>
                     </div>
                   </div>
                 </div>

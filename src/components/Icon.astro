@@ -1,0 +1,12 @@
+---
+// Inline SVG icon, so no icon font is downloaded.
+// Names come from bootstrap-icons; use set="simple-icons" for brand logos it lacks.
+import fs from "node:fs";
+import path from "node:path";
+const { name, set = "bootstrap-icons", class: className = "" } = Astro.props;
+const svg = fs
+  .readFileSync(path.join(process.cwd(), "node_modules", set, "icons", `${name}.svg`), "utf-8")
+  .replace(/<title>.*?<\/title>/, "")
+  .replace(/<svg[^>]*viewBox="([^"]+)"[^>]*>/, '<svg viewBox="$1" width="1em" height="1em" fill="currentColor">');
+---
+<i class:list={["icon-svg", `icon-${name}`, className]} aria-hidden="true" set:html={svg} />

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from "../../components/Icon.astro";
+import Img from "../../components/Img.astro";
 ---
 
 <BaseLayout title="Canon EF 300mm f2.8L IS II USM" description="High-detail CAD model of the Canon EF 300mm f/2.8L IS II USM lens, developed from image references with focus on precision surface modeling and realistic external detailing.">
@@ -11,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/portfolio">Portfolio</a></li>
             <li class="breadcrumb-item active current">Canon EF 300mm f2.8L IS II USM</li>
           </ol>
@@ -35,11 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="row gy-4 g-lg-5">
           <div class="col-lg-6">
-            <img src="/assets/img/portfolio/56.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/57.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/58.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/59.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/60.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
+            <Img file="portfolio/56.webp" class="img-fluid mb-4 rounded-4" alt="Canon EF 300mm f2.8L IS II USM, view 1 of 5" loading="eager" fetchpriority="high" />
+            <Img file="portfolio/57.webp" class="img-fluid mb-4 rounded-4" alt="Canon EF 300mm f2.8L IS II USM, view 2 of 5" />
+            <Img file="portfolio/58.webp" class="img-fluid mb-4 rounded-4" alt="Canon EF 300mm f2.8L IS II USM, view 3 of 5" />
+            <Img file="portfolio/59.webp" class="img-fluid mb-4 rounded-4" alt="Canon EF 300mm f2.8L IS II USM, view 4 of 5" />
+            <Img file="portfolio/60.webp" class="img-fluid mb-4 rounded-4" alt="Canon EF 300mm f2.8L IS II USM, view 5 of 5" />
           </div>
 
           <div class="col-lg-6">

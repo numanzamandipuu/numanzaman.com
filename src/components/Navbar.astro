@@ -1,3 +1,6 @@
+---
+import Icon from "./Icon.astro";
+---
     <header id="header" class="header d-flex align-items-center sticky-top">
     <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
@@ -16,7 +19,7 @@
           <li><a href="/publications">Publications</a></li>
           <li><a href="/contact">Contact</a></li>
         </ul>
-        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        <button type="button" class="mobile-nav-toggle d-xl-none" aria-label="Menu" aria-expanded="false" aria-controls="navmenu"><Icon name="list" /><Icon name="x" /></button>
       </nav>
 
       <div class="header-social-links cta-buttons-header">

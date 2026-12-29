@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Icon from "../components/Icon.astro";
 ---
 
 <BaseLayout title="Services" description="Mechanical engineering and SolidWorks CAD services: system design, parametric modeling, fabrication drawings and reverse engineering.">
@@ -12,7 +13,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <!-- <li class="breadcrumb-item"><a href="#">Category</a></li> -->
             <li class="breadcrumb-item active current">Services</li>
           </ol>
@@ -42,7 +43,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
               <div class="col-md-6">
                 <div class="service-item">
-                  <i class="bi bi-gear-wide-connected"></i>
+                  <Icon name="gear-wide-connected" />
                   <h3><a href="/services/system" class="text-primary fw-bold">Mechanical System Design</a></h3>
                   <p>Design of functional mechanical systems and assemblies with structural reasoning, component interfaces, and manufacturability considerations.</p>
                 </div>
@@ -50,7 +51,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
               <div class="col-md-6">
                 <div class="service-item">
-                  <i class="bi bi-box icon"></i>
+                  <Icon name="box" class="icon" />
                   <h3><a href="/services/cad" class="text-primary fw-bold">SolidWorks CAD Modeling</a></h3>
                   <p>Parametric 3D modeling of parts and assemblies prepared for modification, analysis, and engineering workflows.</p>
                 </div>
@@ -58,7 +59,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
               <div class="col-md-6">
                 <div class="service-item">
-                  <i class="bi bi-file-earmark-text"></i>
+                  <Icon name="file-earmark-text" />
                   <h3><a href="/services/drawings" class="text-primary fw-bold">Engineering Drawings & Fabrication Documentation</a></h3>
                   <p>Manufacturing-ready technical drawings and documentation for machining, fabrication, or prototyping.</p>
                 </div>
@@ -66,7 +67,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
               <div class="col-md-6">
                 <div class="service-item">
-                  <i class="bi bi-arrow-repeat"></i>
+                  <Icon name="arrow-repeat" />
                   <h3><a href="/services/reverse" class="text-primary fw-bold">CAD Reconstruction & Reverse Engineering</a></h3>
                   <p>Accurate CAD model reconstruction from images, reference geometry, or scan data for engineering analysis or manufacturing.</p>
                 </div>
@@ -112,37 +113,37 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 <div class="row gy-4">
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>Fully structured SolidWorks CAD files (parts and assemblies)</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>STEP / IGES files for cross-platform compatibility</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>Manufacturing-ready 2D drawings (PDF and/or DWG)</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>Bill of Materials (BOM) with component breakdown</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>Exploded views and assembly references (if required)</h4>
                     </div>
                   </div>
                   <div class="col-md-6">
                     <div class="feature-box d-flex align-items-center">
-                      <i class="bi bi-check"></i>
+                      <Icon name="check" />
                       <h4>Clean, editable models with proper feature organization</h4>
                     </div>
                   </div>
@@ -178,27 +179,27 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
             <div class="related-services mt-5">
               <div class="service-item">
-                <i class="bi bi-sliders"></i>
+                <Icon name="sliders" />
                 <h5>Constraint-Driven Design</h5>
                 <p>Geometry defined by fabrication methods, material limits, and functional requirements.</p>
               </div>
               <div class="service-item">
-                <i class="bi bi-diagram-3"></i>
+                <Icon name="diagram-3" />
                 <h5>System-Level Thinking</h5>
                 <p>Assemblies designed as integrated mechanical systems, not isolated parts.</p>
               </div>
               <div class="service-item">
-                <i class="bi bi-bezier2"></i>
+                <Icon name="bezier2" />
                 <h5>Parametric Modeling</h5>
                 <p>Scalable and editable CAD structures for efficient iteration.</p>
               </div>
               <div class="service-item">
-                <i class="bi bi-gear-wide-connected"></i>
+                <Icon name="gear-wide-connected" />
                 <h5>Design for Manufacturability (DFM)</h5>
                 <p>Geometry defined by fabrication methods, material limits, and functional requirements.</p>
               </div>
               <div class="service-item">
-                <i class="bi bi-tools"></i>
+                <Icon name="tools" />
                 <h5>System-Level Thinking</h5>
                 <p>Assemblies designed as integrated mechanical systems, not isolated parts.</p>
               </div>
@@ -233,43 +234,43 @@ import BaseLayout from "../layouts/BaseLayout.astro";
             <div class="faq-container">
 
               <div class="faq-item faq-active">
-                <h3>How accurate will the CAD model be if I only provide images or sketches?</h3>
+                <h3 role="button" tabindex="0" aria-expanded="true">How accurate will the CAD model be if I only provide images or sketches?</h3>
                 <div class="faq-content">
                   <p>Accuracy depends on the quality of reference data. When dimensions are provided, models are built to exact specifications. If only images or approximate references are available, proportional reconstruction is performed and critical dimensions can be defined based on assumptions or your input.</p>
                 </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
+                <Icon name="chevron-right" class="faq-toggle" />
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>Will the design be suitable for manufacturing processes like CNC or welding?</h3>
+                <h3 role="button" tabindex="0" aria-expanded="false">Will the design be suitable for manufacturing processes like CNC or welding?</h3>
                 <div class="faq-content">
                   <p>Yes. Designs are developed with specific manufacturing methods in mind, including machining, sheet metal fabrication, and welded structures. Geometry, tolerances, and assembly considerations are aligned with real fabrication constraints.</p>
                 </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
+                <Icon name="chevron-right" class="faq-toggle" />
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>Can the model be easily modified later?</h3>
+                <h3 role="button" tabindex="0" aria-expanded="false">Can the model be easily modified later?</h3>
                 <div class="faq-content">
                   <p>Yes. All models are built using structured parametric design, allowing key dimensions and features to be edited without rebuilding the entire model. This supports future design changes and iterations.</p>
                 </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
+                <Icon name="chevron-right" class="faq-toggle" />
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>What if my project is not fully defined yet?</h3>
+                <h3 role="button" tabindex="0" aria-expanded="false">What if my project is not fully defined yet?</h3>
                 <div class="faq-content">
                   <p>Projects can start from partial information. Functional requirements, constraints, and intended use are used to guide the design. The model evolves through iterative refinement until it meets the required specifications.</p>
                 </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
+                <Icon name="chevron-right" class="faq-toggle" />
               </div><!-- End Faq item-->
 
               <div class="faq-item">
-                <h3>How do you ensure that assemblies fit and function correctly?</h3>
+                <h3 role="button" tabindex="0" aria-expanded="false">How do you ensure that assemblies fit and function correctly?</h3>
                 <div class="faq-content">
                   <p>Assemblies are developed with defined constraints, clear component relationships, and interface checks. Fit, alignment, and accessibility are considered to ensure the system can be assembled and functions as intended.</p>
                 </div>
-                <i class="faq-toggle bi bi-chevron-right"></i>
+                <Icon name="chevron-right" class="faq-toggle" />
               </div><!-- End Faq item-->
 
             </div>

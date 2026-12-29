@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from "../../components/Icon.astro";
+import Img from "../../components/Img.astro";
 ---
 
 <BaseLayout title="1979 Ford Pickup" description="Exterior-focused CAD reconstruction of a classic 1979 Ford Pickup based on reference images, developed for client-specific 3D printing requirements.">
@@ -11,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/portfolio">Portfolio</a></li>
             <li class="breadcrumb-item active current">1979 Ford Pickup</li>
           </ol>
@@ -35,11 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="row gy-4 g-lg-5">
           <div class="col-lg-6">
-            <img src="/assets/img/portfolio/31.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/32.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/33.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/34.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/35.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
+            <Img file="portfolio/31.webp" class="img-fluid mb-4 rounded-4" alt="1979 Ford Pickup, view 1 of 5" loading="eager" fetchpriority="high" />
+            <Img file="portfolio/32.webp" class="img-fluid mb-4 rounded-4" alt="1979 Ford Pickup, view 2 of 5" />
+            <Img file="portfolio/33.webp" class="img-fluid mb-4 rounded-4" alt="1979 Ford Pickup, view 3 of 5" />
+            <Img file="portfolio/34.webp" class="img-fluid mb-4 rounded-4" alt="1979 Ford Pickup, view 4 of 5" />
+            <Img file="portfolio/35.webp" class="img-fluid mb-4 rounded-4" alt="1979 Ford Pickup, view 5 of 5" />
           </div>
 
           <div class="col-lg-6">

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from "../../components/Icon.astro";
+import Img from "../../components/Img.astro";
 ---
 
 <BaseLayout title="Mercedes-AMG Formula 1 Car" description="High-detail CAD reconstruction of a modern Formula 1 car developed through image-based reference and reverse engineering, focusing on dimensional accuracy and advanced surface modeling.">
@@ -11,7 +13,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <div class="breadcrumbs">
         <nav aria-label="breadcrumb">
           <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="/"><i class="bi bi-house"></i> Home</a></li>
+            <li class="breadcrumb-item"><a href="/"><Icon name="house" /> Home</a></li>
             <li class="breadcrumb-item"><a href="/portfolio">Portfolio</a></li>
             <li class="breadcrumb-item active current">Mercedes-AMG Formula 1 Car</li>
           </ol>
@@ -35,11 +37,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
         <div class="row gy-4 g-lg-5">
           <div class="col-lg-6">
-            <img src="/assets/img/portfolio/36.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/37.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/38.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/39.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
-            <img src="/assets/img/portfolio/40.webp" class="img-fluid mb-4 rounded-4" alt="" loading="lazy">
+            <Img file="portfolio/36.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes-AMG Formula 1 Car, view 1 of 5" loading="eager" fetchpriority="high" />
+            <Img file="portfolio/37.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes-AMG Formula 1 Car, view 2 of 5" />
+            <Img file="portfolio/38.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes-AMG Formula 1 Car, view 3 of 5" />
+            <Img file="portfolio/39.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes-AMG Formula 1 Car, view 4 of 5" />
+            <Img file="portfolio/40.webp" class="img-fluid mb-4 rounded-4" alt="Mercedes-AMG Formula 1 Car, view 5 of 5" />
           </div>
 
           <div class="col-lg-6">

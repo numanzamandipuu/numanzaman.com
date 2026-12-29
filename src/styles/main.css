@@ -1142,7 +1142,8 @@ section,
   list-style: none;
 }
 
-.portfolio .portfolio-filters li {
+.portfolio .portfolio-filters button {
+  border: 0;
   font-size: 15px;
   font-weight: 500;
   padding: 8px 20px;
@@ -1153,13 +1154,13 @@ section,
   transition: all 0.3s ease-in-out;
 }
 
-.portfolio .portfolio-filters li:hover {
+.portfolio .portfolio-filters button:hover {
   background-color: color-mix(in srgb, var(--accent-color), transparent 85%);
   color: var(--accent-color);
   transform: translateY(-2px);
 }
 
-.portfolio .portfolio-filters li.filter-active {
+.portfolio .portfolio-filters button.filter-active {
   background-color: var(--accent-color);
   color: var(--contrast-color);
 }
@@ -1269,7 +1270,7 @@ section,
 }
 
 @media (max-width: 768px) {
-  .portfolio .portfolio-filters li {
+  .portfolio .portfolio-filters button {
     font-size: 14px;
     padding: 6px 15px;
   }
@@ -2361,4 +2362,32 @@ textarea::placeholder {
   font-size: 16px;
   font-weight: 600;
   margin: 0;
+}
+
+/*--------------------------------------------------------------
+# Inline SVG icons and accessible controls
+--------------------------------------------------------------*/
+.icon-svg {
+  display: inline-block;
+  line-height: 1;
+}
+
+.icon-svg svg {
+  display: inline-block;
+  vertical-align: -0.125em;
+}
+
+.mobile-nav-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+}
+
+.mobile-nav-toggle .icon-x,
+.mobile-nav-active .mobile-nav-toggle .icon-list {
+  display: none;
+}
+
+.mobile-nav-active .mobile-nav-toggle .icon-x {
+  display: inline-block;
 }
