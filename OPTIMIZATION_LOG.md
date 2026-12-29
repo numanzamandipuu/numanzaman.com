@@ -24,12 +24,14 @@ Branch: `site-optimization`, started 2026-12-29. Undo any group with `git revert
 
 Homepage first load: about 1.1 MB before, about 250 KB after (images further down load on scroll).
 
+## 4. Follow-up ("Remove unused files and set location to Rajshahi")
+- Structured data address changed from Dhaka to Rajshahi, matching the contact page.
+- Deleted unused files: `hero-img.png`, `hero-img.webp`, `certificates/profile-1.webp`, `certificates/profile-square-2.webp`, `misc/signature-1.webp`, `services/services-1..3.webp` and `backup main.css`. Get one back with `git checkout f770c72 -- "public/assets/img/hero-img.png"`.
+
 ## Checks
 - 24 pages build; all 969 internal links and assets resolve.
 - Checked in a browser: homepage, portfolio, a project page, about, services; desktop and phone widths; filters, lightbox, menu, FAQ, skill bars.
 - Not checked: contact form submission, and the trailing-slash redirect (it only runs on Vercel).
 
 ## Open
-- Location: structured data says Dhaka, contact page says Rajshahi.
-- Unused files left in place: `hero-img.png` (2.2 MB), `hero-img.webp`, `certificates/profile-*.webp`, `services/`, `misc/` in `public/assets/img`, and `public/assets/css/backup main.css`.
 - The 14 project pages could share one template.
