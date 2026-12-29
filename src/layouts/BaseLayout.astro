@@ -1,7 +1,16 @@
 ---
 import Navbar from "../components/Navbar.astro";
 import Footer from "../components/Footer.astro";
-const { title = "Numan Zaman Dipu" } = Astro.props;
+const siteName = "Numan Zaman Dipu";
+const {
+  title = siteName,
+  description = "Mechanical engineer, researcher, and CAD specialist focused on production-ready system design, computational analysis, and manufacturable engineering solutions.",
+  image = "/assets/img/hero-img.jpg",
+} = Astro.props;
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+// URLs never end in "/" (except the homepage). Keep in step with vercel.json.
+const canonical = new URL(Astro.url.pathname.replace(/\/+$/, "") || "/", Astro.site).href;
+const imageUrl = new URL(image, Astro.site).href;
 ---
 
 <!DOCTYPE html>
@@ -9,14 +18,22 @@ const { title = "Numan Zaman Dipu" } = Astro.props;
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
-  <title>{title}</title>
-  <meta name="description" content="Mechanical engineer, researcher, and CAD specialist focused on production-ready system design, computational analysis, and manufacturable engineering solutions.">
-  <meta name="keywords" content="">
+  <title>{fullTitle}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+
+  <!-- Link previews (LinkedIn, WhatsApp, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content={siteName}>
+  <meta property="og:title" content={fullTitle}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={imageUrl}>
+  <meta name="twitter:card" content="summary_large_image">
 
   <!-- Favicons -->
-  <link rel="icon" type="image" href="/assets/img/favicon.png">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="canonical" href="https://numanzaman.com/" />
 
 
 <script type="application/ld+json" is:inline>
@@ -107,9 +124,7 @@ const { title = "Numan Zaman Dipu" } = Astro.props;
 
   <Navbar />
 
-  <main>
-    <slot />
-  </main>
+  <slot />
 
   <Footer />
 

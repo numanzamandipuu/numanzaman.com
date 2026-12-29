@@ -159,7 +159,9 @@ h6 {
   margin-right: 8px;
 }
 
-.header .logo h1 {
+.header .logo .sitename {
+  font-family: var(--heading-font);
+  line-height: 1.2;
   font-size: 20px;
   margin: 0;
   padding-left: 5px;
@@ -639,7 +641,7 @@ section,
   position: relative;
 }
 
-.section-title h2 {
+.section-title :is(h1, h2) {
   font-size: 42px;
   font-weight: 700;
   margin-bottom: 10px;
@@ -672,7 +674,7 @@ section,
 }
 
 @media (max-width: 768px) {
-  .section-title h2 {
+  .section-title :is(h1, h2) {
     font-size: 32px;
   }
 
@@ -690,7 +692,7 @@ section,
   overflow: hidden;
 }
 
-.hero .content h2 {
+.hero .content h1 {
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1.2;
@@ -698,7 +700,7 @@ section,
 }
 
 @media (max-width: 991px) {
-  .hero .content h2 {
+  .hero .content h1 {
     font-size: 2.5rem;
   }
 }
